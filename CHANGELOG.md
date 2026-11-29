@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.1](https://github.com/PuntjesApp/puntjes-dotnet/compare/v2.7.0...v2.7.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** bump the Kiota packages to 2.2.0 ([#54](https://github.com/PuntjesApp/puntjes-dotnet/issues/54)) ([8060e96](https://github.com/PuntjesApp/puntjes-dotnet/commit/8060e96feda58e0fd5837afd84d1652f24bc26b1))
+
 ## [2.7.0](https://github.com/PuntjesApp/puntjes-dotnet/compare/v2.6.0...v2.7.0) (2026-11-28)
 
 
