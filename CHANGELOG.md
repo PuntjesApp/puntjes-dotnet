@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.0](https://github.com/PuntjesApp/puntjes-dotnet/compare/v2.7.1...v2.8.0) (2026-12-02)
+
+
+### Features
+
+* regenerate from puntjes-openapi v2.8.0 ([#56](https://github.com/PuntjesApp/puntjes-dotnet/issues/56)) ([2cd66d7](https://github.com/PuntjesApp/puntjes-dotnet/commit/2cd66d7a988dc1e940c5eba0578b0d7938c88696))
+
 ## [2.7.1](https://github.com/PuntjesApp/puntjes-dotnet/compare/v2.7.0...v2.7.1) (2026-11-29)
 
 
