@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Puntjes.Sdk.Generated.GiftCards.Redeem.Undo;
 using Puntjes.Sdk.Generated.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Puntjes.Sdk.Generated.GiftCards.Redeem
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RedeemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The undo property</summary>
+        public global::Puntjes.Sdk.Generated.GiftCards.Redeem.Undo.UndoRequestBuilder Undo
+        {
+            get => new global::Puntjes.Sdk.Generated.GiftCards.Redeem.Undo.UndoRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Puntjes.Sdk.Generated.GiftCards.Redeem.RedeemRequestBuilder"/> and sets the default values.
         /// </summary>
