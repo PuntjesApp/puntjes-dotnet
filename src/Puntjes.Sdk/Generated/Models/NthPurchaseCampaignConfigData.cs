@@ -22,6 +22,14 @@ namespace Puntjes.Sdk.Generated.Models
 #else
         public List<int?> BranchIds { get; set; }
 #endif
+        /// <summary>The product categories that give a stamp, one per unit of a product in them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Categories { get; set; }
+#nullable restore
+#else
+        public List<string> Categories { get; set; }
+#endif
         /// <summary>The groups this campaign is for. Absent or empty means everyone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,8 +48,18 @@ namespace Puntjes.Sdk.Generated.Models
 #else
         public global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData.NthPurchaseCampaignConfigData_gift Gift { get; set; }
 #endif
+        /// <summary>The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.</summary>
+        public int? MaxOpenVouchers { get; set; }
         /// <summary>The smallest purchase that counts, in cents.</summary>
         public int? MinAmount { get; set; }
+        /// <summary>The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Puntjes.Sdk.Generated.Models.CampaignProductRuleData>? Products { get; set; }
+#nullable restore
+#else
+        public List<global::Puntjes.Sdk.Generated.Models.CampaignProductRuleData> Products { get; set; }
+#endif
         /// <summary>Which shape this is.</summary>
         public global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData_type? Type { get; set; }
         /// <summary>
@@ -70,10 +88,13 @@ namespace Puntjes.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "branch_ids", n => { BranchIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
+                { "categories", n => { Categories = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "customer_group_ids", n => { CustomerGroupIds = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "every_n", n => { EveryN = n.GetIntValue(); } },
                 { "gift", n => { Gift = n.GetObjectValue<global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData.NthPurchaseCampaignConfigData_gift>(global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData.NthPurchaseCampaignConfigData_gift.CreateFromDiscriminatorValue); } },
+                { "max_open_vouchers", n => { MaxOpenVouchers = n.GetIntValue(); } },
                 { "min_amount", n => { MinAmount = n.GetIntValue(); } },
+                { "products", n => { Products = n.GetCollectionOfObjectValues<global::Puntjes.Sdk.Generated.Models.CampaignProductRuleData>(global::Puntjes.Sdk.Generated.Models.CampaignProductRuleData.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "type", n => { Type = n.GetEnumValue<global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData_type>(); } },
             };
         }
@@ -85,10 +106,13 @@ namespace Puntjes.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<int?>("branch_ids", BranchIds);
+            writer.WriteCollectionOfPrimitiveValues<string>("categories", Categories);
             writer.WriteCollectionOfPrimitiveValues<int?>("customer_group_ids", CustomerGroupIds);
             writer.WriteIntValue("every_n", EveryN);
             writer.WriteObjectValue<global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData.NthPurchaseCampaignConfigData_gift>("gift", Gift);
+            writer.WriteIntValue("max_open_vouchers", MaxOpenVouchers);
             writer.WriteIntValue("min_amount", MinAmount);
+            writer.WriteCollectionOfObjectValues<global::Puntjes.Sdk.Generated.Models.CampaignProductRuleData>("products", Products);
             writer.WriteEnumValue<global::Puntjes.Sdk.Generated.Models.NthPurchaseCampaignConfigData_type>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
